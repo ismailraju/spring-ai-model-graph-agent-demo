@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: spring-ai-model-graph-agent-demo
+
+agent:
+  checkpoint:
+    dir: ./data/checkpoints
+
+logging:
+  level:
+    com.example.agent: INFO
+
+# To use the real LLM classifier:
+# 1. Set SPRING_AI_OPENAI_API_KEY
+# 2. Run with --spring.profiles.active=llm
+---
+spring:
+  config:
+    activate:
+      on-profile: llm
+  ai:
+    openai:
+      api-key: ${SPRING_AI_OPENAI_API_KEY:}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0
